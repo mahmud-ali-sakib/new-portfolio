@@ -6,10 +6,12 @@ body {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden; 
 }
 
 body {
   @apply bg-zinc-900 text-zinc-50;
+  overflow-x: hidden; 
 }
 
 /* typography */
