@@ -24,16 +24,14 @@ const works = [
   {
     imgSrc: "/images/4.png",
     title: "Premium Cleaning Service",
-
     projectLink: "https://swanandsparkle.com/",
   },
 
-  // {
-  //   imgSrc: "/images/project-6.jpg",
-  //   title: "vCard Personal portfolio",
-  //   tags: ["Web-design", "Development"],
-  //   projectLink: "#",
-  // },
+  {
+    imgSrc: "/images/6.png",
+    title: "2D Floorplan Visualizer",
+    projectLink: "https://archify-ecru.vercel.app/",
+  },
 ];
 
 const Work = () => {
