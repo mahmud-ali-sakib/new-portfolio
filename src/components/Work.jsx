@@ -29,7 +29,7 @@ const works = [
 
   {
     imgSrc: "/images/6.png",
-    title: "2D Floorplan Visualizer",
+    title: "2D to 3D Floorplan Visualizer",
     projectLink: "https://archify-ecru.vercel.app/",
   },
 ];
