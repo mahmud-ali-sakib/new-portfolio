@@ -32,8 +32,7 @@ const Hero = () => {
             <ButtonPrimary
               label="Download CV"
               icon="download"
-              href="/public/Resume.pdf"
-              target="_blank"
+              href="/Resume.pdf"
               classes=""
               download
             />
