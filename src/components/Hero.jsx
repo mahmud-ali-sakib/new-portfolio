@@ -34,7 +34,6 @@ const Hero = () => {
               icon="download"
               href="/Resume.pdf"
               classes=""
-              download
             />
 
             <ButtonOutline
