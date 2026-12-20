@@ -1,6 +1,16 @@
-import { ButtonOutline, ButtonPrimary } from "./Button";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ButtonOutline } from "./Button";
+
+const PdfViewer = lazy(() => import("./PdfViewer"));
 
 const Hero = () => {
+  const [isCvPreviewOpen, setIsCvPreviewOpen] = useState(false);
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    if (isCvPreviewOpen) dialogRef.current?.showModal();
+  }, [isCvPreviewOpen]);
+
   return (
     <section className="pt-28 lg:pt-36" id="home">
       <div className="container items-center lg:grid lg:grid-cols-2  lg:gap-10">
@@ -29,12 +39,16 @@ const Hero = () => {
           </h2>
 
           <div className="flex items-center gap-3 ">
-            <ButtonPrimary
-              label="Download CV"
-              icon="download"
-              href="/Resume.pdf"
-              classes=""
-            />
+            <button
+              type="button"
+              onClick={() => setIsCvPreviewOpen(true)}
+              className="btn btn-primary"
+            >
+              Preview CV
+              <span className="material-symbols-outlined" aria-hidden="true">
+                visibility
+              </span>
+            </button>
 
             <ButtonOutline
               href="#about"
@@ -56,6 +70,75 @@ const Hero = () => {
           </figure>
         </div>
       </div>
+
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="cv-preview-title"
+        data-lenis-prevent
+        onClose={() => setIsCvPreviewOpen(false)}
+        className="fixed inset-0 m-auto h-[90dvh] max-h-[60rem] w-[94vw] max-w-6xl overflow-hidden rounded-2xl border border-zinc-50/10 bg-zinc-950 p-0 text-zinc-50 shadow-2xl"
+      >
+        {isCvPreviewOpen && (
+          <div className="flex h-full flex-col">
+            <header className="flex flex-col gap-4 border-b border-t-2 border-t-purple-400 border-zinc-50/10 bg-zinc-900 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-purple-400/10 text-purple-300 ring-1 ring-inset ring-purple-300/20">
+                  <span className="material-symbols-outlined" aria-hidden="true">
+                    description
+                  </span>
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-purple-300">
+                    CV preview
+                  </p>
+                  <h1
+                    id="cv-preview-title"
+                    className="mt-1 text-lg font-semibold leading-snug sm:text-xl"
+                  >
+                    Curriculum Vitae
+                  </h1>
+                  <p className="mt-1 text-sm text-zinc-400">Resume · PDF</p>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
+                <a
+                  href="/resume.pdf"
+                  download
+                  className="btn btn-primary"
+                >
+                  Download CV
+                  <span className="material-symbols-outlined" aria-hidden="true">
+                    download
+                  </span>
+                </a>
+                <form method="dialog">
+                  <button
+                    type="submit"
+                    autoFocus
+                    aria-label="Close CV preview"
+                    className="menu-btn"
+                  >
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                      close
+                    </span>
+                  </button>
+                </form>
+              </div>
+            </header>
+
+            <Suspense
+              fallback={
+                <div className="flex min-h-0 flex-1 items-center justify-center bg-zinc-900 text-sm text-zinc-400">
+                  Loading PDF viewer…
+                </div>
+              }
+            >
+              <PdfViewer key="/resume.pdf" file="/resume.pdf" />
+            </Suspense>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 };

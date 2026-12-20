@@ -55,10 +55,6 @@ body {
   @apply pt-20 lg:pt-32 
 }
 
-.reveal-up{
-  @apply translate-y-20 opacity-0
-}
-
 /* menu btn */
 
 .menu-btn {
@@ -134,4 +130,20 @@ body {
 
 .text-field::placeholder{
   @apply text-zinc-400 
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgb(9 9 11 / 80%);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.pdf-preview-stage {
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(168 85 247 / 10%), transparent 55%),
+    #18181b;
 }

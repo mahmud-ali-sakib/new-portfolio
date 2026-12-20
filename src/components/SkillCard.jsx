@@ -20,9 +20,7 @@ const SkillCard = ({
       <div>
         <h3>{label}</h3>
 
-        <p className="text-zinc-400 text-sm ">
-          {desc}
-        </p>
+        {desc && <p className="text-zinc-400 text-sm">{desc}</p>}
       </div>
     </div>
   );
@@ -31,7 +29,7 @@ const SkillCard = ({
 SkillCard.propTypes = {
   imgSrc: PropTypes.string.isRequired,
   label: PropTypes.string.isRequired,
-  desc: PropTypes.string.isRequired,
+  desc: PropTypes.string,
   classes: PropTypes.string
 }
 

@@ -13,8 +13,12 @@ const Navbar = ({ navOpen }) => {
     activeBox.current.style.height = lastActiveLink.current.offsetHeight + "px";
   };
 
-  useEffect(initActiveBox, []);
-  window.addEventListener('resize', initActiveBox);
+  useEffect(() => {
+    initActiveBox();
+    window.addEventListener("resize", initActiveBox);
+
+    return () => window.removeEventListener("resize", initActiveBox);
+  }, []);
 
   const activeCurrentLink = (event) => {
     lastActiveLink.current?.classList.remove('active');
@@ -37,6 +41,11 @@ const Navbar = ({ navOpen }) => {
     {
       label: "About",
       link: "#about",
+      className: "nav-link",
+    },
+    {
+      label: "Certificates",
+      link: "#certificates",
       className: "nav-link",
     },
     {

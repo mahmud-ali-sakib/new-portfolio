@@ -14,8 +14,8 @@ const sitemap = [
     href: "#work",
   },
   {
-    label: "Reviews",
-    href: "#reviews",
+    label: "Certificates",
+    href: "#certificates",
   },
   {
     label: "Contact me",
@@ -26,23 +26,11 @@ const sitemap = [
 const socials = [
   {
     label: "GitHub",
-    href: "",
+    href: "https://github.com/mahmud-ali-sakib",
   },
   {
     label: "LinkedIn",
-    href: "",
-  },
-  {
-    label: "Twitter X",
-    href: "",
-  },
-  {
-    label: "Instagram",
-    href: "",
-  },
-  {
-    label: "CodePen",
-    href: "",
+    href: "https://www.linkedin.com/in/mahmud-ali-sakib/",
   },
 ];
 
@@ -88,22 +76,21 @@ const Footer = () => {
             </div>
 
             <div className="">
-              <p className="mb-2">
-                Socials
-                <ul>
-                  {socials.map(({ label, href }, key) => (
-                    <li key={key}>
-                      <a
-                        href={href}
-                        className="block text-sm text-zinc-400 py-1 transition-colors hover:text-zinc-200"
-                        target="_blank"
-                      >
-                        {label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </p>
+              <p className="mb-2">Socials</p>
+              <ul>
+                {socials.map(({ label, href }, key) => (
+                  <li key={key}>
+                    <a
+                      href={href}
+                      className="block text-sm text-zinc-400 py-1 transition-colors hover:text-zinc-200"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -111,7 +98,7 @@ const Footer = () => {
         <div className="flex items-center justify-between pt-10 mb-8">
           <img src="/images/logo2.png" width={60} height={60} alt="" />
           <p className="text-zinc-500 text-sm">
-            &copy; 2025 <span className="text-zinc-200">sakib</span>
+            &copy; 2026 <span className="text-zinc-200">sakib</span>
           </p>
         </div>
       </div>
