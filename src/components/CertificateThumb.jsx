@@ -1,6 +1,6 @@
 import { Document, Page } from "react-pdf";
 import PropTypes from "prop-types";
-import "./pdfWorker";
+import "./PdfWorker";
 
 // First page of the PDF, drawn as a small preview.
 const CertificateThumb = ({ file }) => (
