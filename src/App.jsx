@@ -2,6 +2,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { gsap } from "gsap";
 import { ReactLenis } from 'lenis/react'
 import { useGSAP } from '@gsap/react';
+import { useEffect, useState } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -15,9 +16,19 @@ import Skill from "./components/Skill";
 import Work from "./components/Work";
 
 function App() {
+  const [reducedMotion, setReducedMotion] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = ({ matches }) => setReducedMotion(matches);
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
 
   useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reducedMotion) return;
 
     const elements = gsap.utils.toArray('.reveal-up');
 
@@ -38,7 +49,7 @@ function App() {
 
   return (
     <>
-    <ReactLenis root />
+    <ReactLenis root options={{ smoothWheel: !reducedMotion }}>
       <Header/>
       <main>
         <Hero/>
@@ -49,6 +60,7 @@ function App() {
         <Contacts/>
       </main>
       <Footer/>
+    </ReactLenis>
     </>
   );
 }

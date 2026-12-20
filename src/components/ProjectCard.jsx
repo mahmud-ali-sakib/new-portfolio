@@ -8,7 +8,7 @@ const ProjectCard = ({
   classes
 }) => {
   return (
-    <div className={"relative p-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700/50 active:bg-zinc-700/60 ring-1 ring-inset ring-zinc-50/5 transition-colors " + classes}>
+    <div className={"relative p-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700/50 active:bg-zinc-700/60 ring-1 ring-inset ring-zinc-50/5 transition-colors duration-300 " + classes}>
       <figure className=" img-box rounded-lg mb-4">
         <img 
         src={imgSrc} 

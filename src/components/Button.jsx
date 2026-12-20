@@ -5,6 +5,7 @@ import PropTypes from "prop-types";
 const ButtonPrimary = ({
   href,
   target= '_self',
+  rel,
   label,
   icon,
   classes,
@@ -15,6 +16,7 @@ const ButtonPrimary = ({
       <a 
       href={href}
       target={target}
+      rel={rel}
       download={download}
       className={"btn btn-primary " + classes}
       >
@@ -44,10 +46,11 @@ const ButtonPrimary = ({
   }
 };
 
-ButtonPrimary.prototype = {
+ButtonPrimary.propTypes = {
   label: PropTypes.string.isRequired,
   href: PropTypes.string,
   target: PropTypes.string,
+  rel: PropTypes.string,
   icon: PropTypes.string,
   classes: PropTypes.string,
   download: PropTypes.bool
@@ -96,7 +99,7 @@ const ButtonOutline = ({
   }
 };
 
-ButtonOutline.prototype = {
+ButtonOutline.propTypes = {
   label: PropTypes.string.isRequired,
   href: PropTypes.string,
   target: PropTypes.string,

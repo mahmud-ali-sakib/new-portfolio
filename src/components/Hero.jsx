@@ -28,7 +28,7 @@ const Hero = () => {
 
             <div className="flex items-center gap-1.5 text-zinc-400 text-sm tracking-wide">
               <span className="relative w-2 h-2 rounded-full bg-emerald-400 ">
-                <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping"></span>
+                <span className="absolute inset-0 rounded-full bg-emerald-400 motion-safe:animate-ping"></span>
               </span>
               Available for work
             </div>
@@ -76,6 +76,9 @@ const Hero = () => {
         aria-labelledby="cv-preview-title"
         data-lenis-prevent
         onClose={() => setIsCvPreviewOpen(false)}
+        onClick={(event) =>
+          event.target === dialogRef.current && dialogRef.current.close()
+        }
         className="fixed inset-0 m-auto h-[90dvh] max-h-[60rem] w-[94vw] max-w-6xl overflow-hidden rounded-2xl border border-zinc-50/10 bg-zinc-950 p-0 text-zinc-50 shadow-2xl"
       >
         {isCvPreviewOpen && (
@@ -103,7 +106,7 @@ const Hero = () => {
 
               <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
                 <a
-                  href="/resume.pdf"
+                  href="/Resume.pdf"
                   download
                   className="btn btn-primary"
                 >
@@ -134,7 +137,7 @@ const Hero = () => {
                 </div>
               }
             >
-              <PdfViewer key="/resume.pdf" file="/resume.pdf" />
+              <PdfViewer key="/Resume.pdf" file="/Resume.pdf" />
             </Suspense>
           </div>
         )}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import PropTypes from "prop-types";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -153,6 +154,10 @@ const PdfViewer = ({ file }) => {
       </div>
     </>
   );
+};
+
+PdfViewer.propTypes = {
+  file: PropTypes.string.isRequired,
 };
 
 export default PdfViewer;
